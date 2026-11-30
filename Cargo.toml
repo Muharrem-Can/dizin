@@ -1,0 +1,39 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/desktop/src-tauri"]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+repository = "https://github.com/Muharrem-Can/dizin"
+
+[workspace.dependencies]
+dizin-core = { path = "crates/dizin-core" }
+dizin-models = { path = "crates/dizin-models" }
+dizin-ai = { path = "crates/dizin-ai" }
+dizin-extract = { path = "crates/dizin-extract" }
+dizin-index = { path = "crates/dizin-index" }
+dizin-scan = { path = "crates/dizin-scan" }
+dizin-search = { path = "crates/dizin-search" }
+dizin-pipeline = { path = "crates/dizin-pipeline" }
+dizin-actions = { path = "crates/dizin-actions" }
+dizin-cluster = { path = "crates/dizin-cluster" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "time", "fs", "io-util", "sync"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+rusqlite = { version = "0.40", features = ["bundled"] }
+chrono = "0.4"
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

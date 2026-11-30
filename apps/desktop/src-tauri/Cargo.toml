@@ -1,0 +1,45 @@
+[package]
+name = "dizin-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Dizin — yerel AI destekli dosya yöneticisi"
+
+[lib]
+name = "dizin_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-opener = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
+dizin-core.workspace = true
+dizin-models.workspace = true
+dizin-ai.workspace = true
+dizin-index.workspace = true
+dizin-scan.workspace = true
+dizin-search.workspace = true
+dizin-pipeline.workspace = true
+dizin-extract.workspace = true
+dizin-actions.workspace = true
+chrono.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tracing-appender = "0.2"
+# Telefondan bağlanma (yerel ağ HTTP servisi)
+axum = "0.8"
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures = "0.3"
+local-ip-address = "0.6"
+rand = "0.8"
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tokio.workspace = true

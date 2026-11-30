@@ -1,0 +1,67 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+# Gerekli sırlar (Faz 5, kullanıcı ekler): APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY, APPLE_ID, APPLE_PASSWORD, APPLE_TEAM_ID,
+# TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD (updater), WINDOWS_CERTIFICATE (isteğe bağlı).
+jobs:
+  build:
+    permissions: { contents: write }
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            target: aarch64-apple-darwin
+          - os: macos-13
+            target: x86_64-apple-darwin
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: "${{ matrix.target }}" }
+      - uses: Swatinem/rust-cache@v2
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm, cache-dependency-path: apps/desktop/pnpm-lock.yaml }
+      - name: Linux bağımlılıkları
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf libgtk-3-dev
+      - run: pnpm --dir apps/desktop install --frozen-lockfile
+      - name: Sidecar ve PDFium
+        shell: bash
+        run: |
+          scripts/fetch-llama-server.sh "${{ matrix.target }}"
+          scripts/fetch-pdfium.sh "${{ matrix.target }}"
+      - name: macOS imzalama sertifikası
+        if: runner.os == 'macOS' && env.APPLE_CERTIFICATE != ''
+        env: { APPLE_CERTIFICATE: "${{ secrets.APPLE_CERTIFICATE }}" }
+        run: echo "Sertifika tauri-action tarafından APPLE_* env ile kullanılır"
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: apps/desktop
+          tagName: ${{ github.ref_name }}
+          releaseName: "Dizin ${{ github.ref_name }}"
+          releaseBody: "Bkz. CHANGELOG. Modeller ilk açılışta indirilir (Lite ~1,6 GB)."
+          releaseDraft: true
+          includeUpdaterJson: true   # updater: latest.json + .app.tar.gz/.sig (TAURI_SIGNING_PRIVATE_KEY gerekir)
+          prerelease: true
+          args: --target ${{ matrix.target }}

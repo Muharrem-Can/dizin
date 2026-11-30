@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Ana pencere: en dar kapsam (spec §14). fs yalnızca kullanıcı kökleri, shell yalnızca sidecar ve open, dialog yalnızca klasör seçimi.",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "opener:default",
+    "dialog:allow-open",
+    "dialog:allow-ask",
+    "dialog:allow-confirm",
+    "dialog:allow-message",
+    "updater:default",
+    "process:allow-restart"
+  ]
+}

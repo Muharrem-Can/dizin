@@ -1,0 +1,21 @@
+Dizin
+Copyright 2026 Muharrem Can Kuloğlu
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components
+----------------------
+
+Dizin downloads or bundles the following components at build or run time.
+They are not part of this source tree and remain under their own licenses.
+
+- llama.cpp (llama-server sidecar) - MIT License
+  https://github.com/ggml-org/llama.cpp
+- PDFium binaries (bblanchon/pdfium-binaries) - see the PDFium project licenses
+  https://github.com/bblanchon/pdfium-binaries
+- Language and embedding models listed in models/manifest.json are downloaded
+  from Hugging Face by the user and are governed by the license published on
+  each model page.
+
+Rust and JavaScript dependencies are listed in Cargo.lock and
+apps/desktop/pnpm-lock.yaml together with their respective licenses.

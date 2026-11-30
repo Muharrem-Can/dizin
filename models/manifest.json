@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "llama_server": {
+    "tag": "b10763",
+    "base_url": "https://github.com/ggml-org/llama.cpp/releases/download/b10763/",
+    "assets": {
+      "aarch64-apple-darwin": "llama-b10763-bin-macos-arm64.tar.gz",
+      "x86_64-apple-darwin": "llama-b10763-bin-macos-x64.tar.gz",
+      "x86_64-pc-windows-msvc": "llama-b10763-bin-win-vulkan-x64.zip",
+      "x86_64-unknown-linux-gnu": "llama-b10763-bin-ubuntu-vulkan-x64.tar.gz"
+    }
+  },
+  "pdfium": {
+    "tag": "chromium/8035",
+    "base_url": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F8035/",
+    "assets": {
+      "aarch64-apple-darwin": "pdfium-mac-arm64.tgz",
+      "x86_64-apple-darwin": "pdfium-mac-x64.tgz",
+      "x86_64-pc-windows-msvc": "pdfium-win-x64.tgz",
+      "x86_64-unknown-linux-gnu": "pdfium-linux-x64.tgz"
+    },
+    "library": {
+      "aarch64-apple-darwin": "libpdfium.dylib",
+      "x86_64-apple-darwin": "libpdfium.dylib",
+      "x86_64-pc-windows-msvc": "pdfium.dll",
+      "x86_64-unknown-linux-gnu": "libpdfium.so"
+    }
+  },
+  "models": [
+    {
+      "id": "embeddinggemma-300m",
+      "role": "embedding",
+      "file": "embeddinggemma-300M-Q8_0.gguf",
+      "url": "https://huggingface.co/ggml-org/embeddinggemma-300M-GGUF/resolve/main/embeddinggemma-300M-Q8_0.gguf",
+      "sha256": "b5ce9d77a3fc4b3b39ccb5643c36777911cc4eb46a66962eadfa3f5f60490d63",
+      "size": 333590944,
+      "profiles": [
+        "ultralite",
+        "lite",
+        "plus"
+      ],
+      "ctx_size": 2048,
+      "extra": {
+        "batch-size": "512",
+        "ubatch-size": "512"
+      }
+    },
+    {
+      "id": "qwen3.5-0.8b",
+      "role": "chat",
+      "file": "Qwen3.5-0.8B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "sha256": "bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517",
+      "size": 532517120,
+      "profiles": [
+        "ultralite"
+      ],
+      "ctx_size": 8192,
+      "extra": {
+        "temp": "0.7",
+        "top-p": "0.8",
+        "top-k": "20",
+        "min-p": "0",
+        "presence-penalty": "1.5",
+        "repeat-penalty": "1.1"
+      }
+    },
+    {
+      "id": "qwen3.5-2b",
+      "role": "chat",
+      "file": "Qwen3.5-2B-Q4_K_M.gguf",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf",
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+      "size": 1280835840,
+      "profiles": [
+        "lite",
+        "plus"
+      ],
+      "ctx_size": 8192,
+      "extra": {
+        "temp": "0.7",
+        "top-p": "0.8",
+        "top-k": "20",
+        "min-p": "0",
+        "presence-penalty": "1.5",
+        "repeat-penalty": "1.1"
+      }
+    }
+  ]
+}

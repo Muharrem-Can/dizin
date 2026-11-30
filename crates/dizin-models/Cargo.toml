@@ -1,0 +1,27 @@
+[package]
+name = "dizin-models"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dizin-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+# Akışlı indirme için `stream` (bytes_stream) gerekir; workspace tanımında yok.
+reqwest = { workspace = true, features = ["stream"] }
+tracing.workspace = true
+sha2 = "0.10"
+hex = "0.4"
+rand = "0.8"
+futures-util = "0.3"
+# PDFium arşivleri: .tgz (tüm platformlar) ve .zip (yalnızca Windows asset'leri).
+flate2 = "1"
+tar = "0.4"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile.workspace = true

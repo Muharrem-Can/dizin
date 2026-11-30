@@ -1,0 +1,9 @@
+[package]
+name = "dizin-cluster"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# Yalnızca k-means++ başlangıcı ve örneklem seçimi için; HDBSCAN çekirdeği bağımlılıksız.
+rand = "0.8"

@@ -1,0 +1,29 @@
+[package]
+name = "dizin-pipeline"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dizin-core.workspace = true
+dizin-index.workspace = true
+dizin-scan.workspace = true
+dizin-extract.workspace = true
+dizin-ai.workspace = true
+dizin-models.workspace = true
+dizin-cluster.workspace = true
+dizin-actions.workspace = true
+chrono.workspace = true
+anyhow.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+reqwest.workspace = true
+futures = "0.3"
+blake3 = "1"
+whatlang = "0.16"
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Dizin",
+  "version": "0.4.0",
+  "identifier": "com.dizin.desktop",
+  "build": {
+    "beforeDevCommand": "pnpm dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "pnpm build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Dizin",
+        "width": 1100,
+        "height": 720,
+        "minWidth": 800,
+        "minHeight": 520
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: http://asset.localhost data: blob:; connect-src 'self' ipc: http://ipc.localhost",
+      "assetProtocol": {
+        "enable": true,
+        "scope": []
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "externalBin": [
+      "binaries/llama-server"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "macOS": {
+      "frameworks": [
+        "binaries/libggml-base.0.dylib",
+        "binaries/libggml-blas.0.dylib",
+        "binaries/libggml-cpu.0.dylib",
+        "binaries/libggml-metal.0.dylib",
+        "binaries/libggml-rpc.0.dylib",
+        "binaries/libggml.0.dylib",
+        "binaries/libllama-common.0.dylib",
+        "binaries/libllama-server-impl.dylib",
+        "binaries/libllama.0.dylib",
+        "binaries/libmtmd.0.dylib",
+        "binaries/libpdfium.dylib"
+      ],
+      "minimumSystemVersion": "12.0"
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/Muharrem-Can/dizin-releases/releases/latest/download/latest.json"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEEyNDhCQTcwNUJFRDdCNzkKUldSNWUrMWJjTHBJb3RuV3hNWjB4NXNKVHppZGdrdjAyaC9qaE0zQ3NGYk9SRGpzd1p1aEFlOFQK",
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}
